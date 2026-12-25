@@ -13,6 +13,8 @@ def _hash_password(password: str) -> str:
 def register(email: str, password: str) -> bool:
     if "@" not in email:
         raise ValueError("Некорректный email")
+    if not password.strip():
+        raise ValueError("Пароль не может состоять только из пробелов")
     if len(password) < 8:
         raise ValueError("Пароль должен содержать минимум 8 символов")
     if email in _users:
