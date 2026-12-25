@@ -43,3 +43,8 @@ def test_login_wrong_password():
 
 def test_login_unknown_user():
     assert login("nobody@example.com", "anypassword") is False
+
+
+def test_register_password_only_spaces():
+    with pytest.raises(ValueError, match="только из пробелов"):
+        register("user@example.com", " " * 8)
